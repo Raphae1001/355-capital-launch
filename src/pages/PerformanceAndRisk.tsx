@@ -138,11 +138,11 @@ export default function PerformanceAndRisk() {
               Examples of investments made by 355 Capital&apos;s general partners
             </h2>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-              {exampleInvestments.map((inv, i) => (
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+              {exampleInvestments.map((inv) => (
                 <div
                   key={inv.name}
-                  className={`flex flex-col items-center justify-center gap-4 h-44 px-6 bg-zinc-900/40 border border-zinc-800/60 rounded-xl hover:bg-zinc-800/50 transition-colors ${i === 4 ? "lg:col-start-2" : ""}`}
+                  className={`flex flex-col items-center justify-center gap-4 h-44 px-6 bg-zinc-900/40 border border-zinc-800/60 rounded-xl hover:bg-zinc-800/50 transition-colors`}
                 >
                   <img
                     src={inv.logo}
