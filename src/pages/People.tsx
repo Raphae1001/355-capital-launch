@@ -173,36 +173,36 @@ export default function People() {
 
           </section>
 
-          <section className="max-w-7xl mx-auto px-6 mb-24">
+          <section className="max-w-[1500px] mx-auto px-6 mb-24">
             <div className="flex items-center gap-4 mb-8">
               <h2 className="text-sm font-mono-data uppercase tracking-widest text-zinc-400">Senior Advisors</h2>
               <div className="h-px flex-1 bg-zinc-800" />
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-3 lg:[&>*]:col-start-2 gap-6 mb-6">
+            <div className="grid grid-cols-1 gap-8 mb-8">
               {advisors.slice(0, 1).map((a) => (
-                <div key={a.name} className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
-                  <div className="flex items-center gap-4 mb-4">
-                    <img src={a.photo} alt={a.name} loading="lazy" className="w-14 h-14 rounded-full object-cover shrink-0" />
+                <div key={a.name} className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 md:p-10">
+                  <div className="flex items-center gap-5 mb-6">
+                    <img src={a.photo} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover shrink-0" />
                     <div>
-                      <p className="text-xs text-zinc-400 leading-snug">{a.role}</p>
-                      <h3 className="text-lg font-bold text-zinc-100">{a.name}</h3>
+                      <p className="text-sm text-zinc-400 leading-snug">{a.role}</p>
+                      <h3 className="text-2xl font-bold text-zinc-100">{a.name}</h3>
                     </div>
                   </div>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{a.bio}</p>
+                  <p className="text-base text-zinc-300 leading-relaxed">{a.bio}</p>
                 </div>
               ))}
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {advisors.slice(1).map((a) => (
-                <div key={a.name} className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
-                  <div className="flex items-center gap-4 mb-4">
-                    <img src={a.photo} alt={a.name} loading="lazy" className="w-14 h-14 rounded-full object-cover shrink-0" />
+                <div key={a.name} className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 md:p-10">
+                  <div className="flex items-center gap-5 mb-6">
+                    <img src={a.photo} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover shrink-0" />
                     <div>
-                      <p className="text-xs text-zinc-400 leading-snug">{a.role}</p>
-                      <h3 className="text-lg font-bold text-zinc-100">{a.name}</h3>
+                      <p className="text-sm text-zinc-400 leading-snug">{a.role}</p>
+                      <h3 className="text-2xl font-bold text-zinc-100">{a.name}</h3>
                     </div>
                   </div>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{a.bio}</p>
+                  <p className="text-base text-zinc-300 leading-relaxed">{a.bio}</p>
                 </div>
               ))}
             </div>
