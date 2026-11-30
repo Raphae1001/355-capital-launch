@@ -66,7 +66,7 @@ const Navbar = () => {
 
         <Link
           to="/login"
-          className="hidden lg:flex text-sm font-medium px-5 h-11 items-center justify-center rounded-md bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-all duration-200"
+          className="hidden lg:flex text-sm font-medium px-5 h-11 items-center justify-center rounded-md bg-primary/10 text-white border border-primary/20 hover:bg-primary/20 transition-all duration-200"
         >
           Investor Login
         </Link>

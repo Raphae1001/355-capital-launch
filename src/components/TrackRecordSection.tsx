@@ -1,7 +1,7 @@
 import ScrollReveal from "./ScrollReveal";
 
 const metrics = [
-  { value: "58+", label: "Investments", note: "" },
+  { value: "45+", label: "Investments", note: "" },
   { value: "36 months", label: "Time to Liquidity (TTL)", note: "" },
   { value: "26+", label: "Partial / Total Exits", note: "" },
   { value: "12+", label: "Secondary deals", note: "" },
