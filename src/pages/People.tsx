@@ -57,7 +57,7 @@ export default function People() {
                   <img 
                     src="/florian.jpg" 
                     alt="Florian Seroussi" 
-                    className="w-full h-full object-cover object-[center_18%] grayscale-0 lg:grayscale group-hover:grayscale-0 transition-all duration-700"
+                    className="w-full h-full object-cover object-[center_18%]"
                   />
                   <div className="absolute bottom-4 left-4 right-4 bg-zinc-950/90 backdrop-blur-md border border-zinc-800 p-4 rounded-xl">
                     <h2 className="text-2xl font-bold text-zinc-100">Florian Seroussi</h2>
@@ -116,9 +116,9 @@ export default function People() {
                 <div className="aspect-[4/5] rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden relative group">
                   <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-overlay" />
                   <img 
-                    src="/bernard.png" 
+                    src="/bernard.jpg" 
                     alt="Bernard Kalfon" 
-                    className="w-full h-full object-contain object-center bg-zinc-950 grayscale-0 lg:grayscale group-hover:grayscale-0 transition-all duration-700"
+                    className="w-full h-full object-cover object-[center_20%]"
                   />
                   <div className="absolute bottom-4 left-4 right-4 bg-zinc-950/90 backdrop-blur-md border border-zinc-800 p-4 rounded-xl">
                     <h2 className="text-2xl font-bold text-zinc-100">Bernard Kalfon</h2>
