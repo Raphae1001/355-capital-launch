@@ -5,16 +5,16 @@ import { GraduationCap, Building2, TrendingUp, Users } from "lucide-react";
 
 const advisors = [
   {
-    name: "John W. Spencer",
-    role: "Senior Strategic Advisor for Defense and National Security",
-    photo: "/advisors/john-spencer.jpg",
-    bio: "John W. Spencer is a retired United States Army officer, researcher of urban warfare, and author. He currently serves as the chair of urban warfare studies at the Modern War Institute, codirector of the Urban Warfare Project, and host of the Urban Warfare Project Podcast at West Point. He is a founding member of the International Working Group on Subterranean Warfare.",
-  },
-  {
     name: "Jamie Silverstein",
     role: "Founding Strategic Advisor",
     photo: "/advisors/jamie-silverstein.jpg",
     bio: "Jamie Silverstein is closely involved with the Foundation for Defense of Democracies (FDD), the Washington, DC-based nonpartisan 501(c)(3) research institute focused on national security and foreign policy, which accepts no donations from any foreign government. Through FDD she brings a deep network across the U.S. national security and policy community. She is also the founder of Page Four Media.",
+  },
+  {
+    name: "John W. Spencer",
+    role: "Senior Strategic Advisor for Defense and National Security",
+    photo: "/advisors/john-spencer.jpg",
+    bio: "John W. Spencer is a retired United States Army officer, researcher of urban warfare, and author. He currently serves as the chair of urban warfare studies at the Modern War Institute, codirector of the Urban Warfare Project, and host of the Urban Warfare Project Podcast at West Point. He is a founding member of the International Working Group on Subterranean Warfare.",
   },
   {
     name: "Jacob Nagel",
@@ -175,11 +175,25 @@ export default function People() {
 
           <section className="max-w-7xl mx-auto px-6 mb-24">
             <div className="flex items-center gap-4 mb-8">
-              <h2 className="text-sm font-mono-data uppercase tracking-widest text-zinc-400">Advisors</h2>
+              <h2 className="text-sm font-mono-data uppercase tracking-widest text-zinc-400">Senior Advisors</h2>
               <div className="h-px flex-1 bg-zinc-800" />
             </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 lg:[&>*]:col-start-2 gap-6 mb-6">
+              {advisors.slice(0, 1).map((a) => (
+                <div key={a.name} className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
+                  <div className="flex items-center gap-4 mb-4">
+                    <img src={a.photo} alt={a.name} loading="lazy" className="w-14 h-14 rounded-full object-cover shrink-0" />
+                    <div>
+                      <p className="text-xs text-zinc-400 leading-snug">{a.role}</p>
+                      <h3 className="text-lg font-bold text-zinc-100">{a.name}</h3>
+                    </div>
+                  </div>
+                  <p className="text-sm text-zinc-400 leading-relaxed">{a.bio}</p>
+                </div>
+              ))}
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {advisors.map((a) => (
+              {advisors.slice(1).map((a) => (
                 <div key={a.name} className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
                   <div className="flex items-center gap-4 mb-4">
                     <img src={a.photo} alt={a.name} loading="lazy" className="w-14 h-14 rounded-full object-cover shrink-0" />
