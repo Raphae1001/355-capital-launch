@@ -59,19 +59,19 @@ export default function InvestmentProcess() {
             <h2 className="text-2xl font-bold text-zinc-100 mb-8 border-b border-zinc-800 pb-4">02. The Hybrid Model</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-zinc-900/40 border border-zinc-800 p-10 rounded-xl relative overflow-hidden focus-ring">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[50px] pointer-events-none" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 blur-[50px] pointer-events-none" />
                 <h3 className="text-2xl font-bold text-zinc-100 mb-4 flex flex-col items-start gap-2">
                   Primary 
-                  <span className="text-primary font-mono-data text-xs px-3 py-1 bg-primary/10 rounded-full">PRE-SEED TO SERIES A</span>
+                  <span className="text-white font-mono-data text-xs px-3 py-1 bg-white/10 rounded-full">PRE-SEED TO SERIES A</span>
                 </h3>
                 <p className="text-zinc-400 leading-relaxed mb-6">
-                  Focus on being the <strong className="text-primary">"First Check"</strong>. We take high-conviction bets targeting visionary founders obsessed with solving hard problems at scale.
+                  Focus on being the <strong className="text-white">"First Check"</strong>. We take high-conviction bets targeting visionary founders obsessed with solving hard problems at scale.
                 </p>
                 <ul className="space-y-3 text-sm text-zinc-300">
-                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-primary" /> Unanimous voting of the investment committee</li>
-                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-primary" /> Potential: $1B+ valuation</li>
-                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-primary" /> Strong founders & execution teams</li>
-                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-primary" /> Co-invest alongside top-tier venture capital firms</li>
+                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-white" /> Unanimous voting of the investment committee</li>
+                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-white" /> Potential: $1B+ valuation</li>
+                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-white" /> Strong founders & execution teams</li>
+                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-white" /> Co-invest alongside top-tier venture capital firms</li>
                 </ul>
               </div>
               
@@ -85,10 +85,10 @@ export default function InvestmentProcess() {
                   Selective entry into proven winners at attractive valuations. Our <strong className="text-zinc-200">Capital Recycling</strong> approach de-risks our exposure and secures early liquidity with institutional discipline.
                 </p>
                 <ul className="space-y-3 text-sm text-zinc-300">
-                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-zinc-300" /> Active risk management</li>
-                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-zinc-300" /> Partial exits starting at Series A / B</li>
-                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-zinc-300" /> Greater portfolio liquidity</li>
-                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-zinc-300" /> Enhanced long-term portfolio resilience</li>
+                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-white" /> Active risk management</li>
+                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-white" /> Partial exits starting at Series A / B</li>
+                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-white" /> Greater portfolio liquidity</li>
+                  <li className="flex items-center gap-3"><span className="w-2 h-2 rounded-full bg-white" /> Enhanced long-term portfolio resilience</li>
                 </ul>
               </div>
             </div>
@@ -122,8 +122,8 @@ export default function InvestmentProcess() {
               {[
                 { label: "TYPE", value: "Early-Stage VC Fund" },
                 { label: "TARGET SIZE", value: "$25M", sub: "$15M soft cap" },
-                { label: "PORTFOLIO", value: "~50", sub: "Portfolio Companies" },
-                { label: "TERM", value: "5 yrs", sub: "+ 2" },
+                { label: "PORTFOLIO", value: "~25", sub: "Portfolio Companies" },
+                { label: "TERM", value: "10 yrs" },
                 { label: "MIN TICKET", value: "$250k" },
                 { label: "SET-UP FEE", value: "$2k", sub: "one-time" },
                 { label: "MANAGEMENT FEES", value: "2%" },

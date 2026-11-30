@@ -46,14 +46,14 @@ const InvestmentProcessSection = () => (
             <ScrollReveal delay={0.3}>
               <GlassCard className="p-6">
                 <div className="flex items-center gap-4 mb-3">
-                  <GitBranch className="w-5 h-5 text-primary" />
+                  <GitBranch className="w-5 h-5 text-white" />
                   <h3 className="font-bold text-lg">Primary: Pre-seed & Series A</h3>
                 </div>
                 <ul className="space-y-3 text-sm text-muted-foreground leading-relaxed">
-                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-primary" /> Unanimous voting of the investment committee</li>
-                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-primary" /> Potential: $1B+ valuation</li>
-                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-primary" /> Strong founders & execution teams</li>
-                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-primary" /> Co-invest alongside top-tier venture capital firms</li>
+                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-white" /> Unanimous voting of the investment committee</li>
+                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-white" /> Potential: $1B+ valuation</li>
+                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-white" /> Strong founders & execution teams</li>
+                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-white" /> Co-invest alongside top-tier venture capital firms</li>
                 </ul>
               </GlassCard>
             </ScrollReveal>
@@ -64,10 +64,10 @@ const InvestmentProcessSection = () => (
                   <h3 className="font-bold text-lg">Opportunistic Secondary</h3>
                 </div>
                 <ul className="space-y-3 text-sm text-muted-foreground leading-relaxed">
-                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-zinc-300" /> Active risk management</li>
-                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-zinc-300" /> Partial exits starting at Series A / B</li>
-                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-zinc-300" /> Greater portfolio liquidity</li>
-                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-zinc-300" /> Enhanced long-term portfolio resilience</li>
+                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-white" /> Active risk management</li>
+                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-white" /> Partial exits starting at Series A / B</li>
+                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-white" /> Greater portfolio liquidity</li>
+                  <li className="flex items-start gap-3"><span className="mt-1.5 w-2 h-2 rounded-full bg-white" /> Enhanced long-term portfolio resilience</li>
                 </ul>
               </GlassCard>
             </ScrollReveal>

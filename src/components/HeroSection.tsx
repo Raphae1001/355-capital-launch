@@ -4,8 +4,9 @@ import { ArrowRight, ArrowUp, Lock } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: "58+", label: "Investments" },
+  { value: "45+", label: "Investments" },
   { value: "36 months", label: "Time to Liquidity (TTL)" },
+  { value: "26+", label: "Exit" },
   { value: "12+", label: "Secondary deals" },
 ];
 
@@ -93,7 +94,7 @@ const HeroSection = () => {
         >
           <span>Access to exceptional deals.</span>
           <span className="text-muted-foreground">Risk, actively managed.</span>
-          <span className="gradient-text">Discipline, consistently applied.</span>
+          <span className="text-muted-foreground">Discipline, consistently applied.</span>
         </motion.h1>
 
         {/* Value prop */}
@@ -101,7 +102,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-8 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
+          className="mt-8 text-lg md:text-xl text-white max-w-2xl leading-relaxed"
         >
           A venture fund combining proprietary deal flow, active risk management, and institutional portfolio discipline.
         </motion.p>
@@ -115,7 +116,7 @@ const HeroSection = () => {
         >
           <Link
             to="/investment-process"
-            className="inline-flex items-center justify-center gap-2 px-7 min-h-[56px] rounded-md bg-primary text-primary-foreground font-semibold text-base sm:text-sm hover:brightness-110 transition-all duration-200 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 px-7 min-h-[56px] rounded-md bg-black text-white border border-white/20 font-semibold text-base sm:text-sm hover:bg-zinc-900 transition-all duration-200 w-full sm:w-auto"
           >
             View investment process <ArrowRight className="w-4 h-4" />
           </Link>
@@ -128,7 +129,7 @@ const HeroSection = () => {
         </motion.div>
 
         {/* Stats — staggered */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-16 sm:mt-20 max-w-xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-16 sm:mt-20 max-w-3xl mx-auto w-full">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -137,7 +138,7 @@ const HeroSection = () => {
               transition={{ duration: 0.6, delay: 1.0 + i * 0.15, ease: "easeOut" }}
               className="glass rounded-lg p-6 sm:p-5 text-center hover-lift flex flex-col items-center justify-center"
             >
-              <div className="font-mono-data text-4xl sm:text-3xl md:text-4xl font-bold text-primary">
+              <div className="font-mono-data text-4xl sm:text-3xl md:text-4xl font-bold text-white">
                 {stat.value}
               </div>
               <div className="text-[11px] sm:text-xs text-muted-foreground mt-2 uppercase tracking-widest">

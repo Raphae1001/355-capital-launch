@@ -18,18 +18,14 @@ import {
 } from "lucide-react";
 import { CountUpNumber } from "@/components/CountUpNumber";
 
-const activeDeals = [
-  { name: "Yubo", status: "Not yet", type: "Primary" },
-  { name: "Gorgias", status: "Not yet", type: "Primary" },
-  { name: "Stripe", status: "Not yet", type: "Primary" },
-  { name: "SpaceX", status: "Not yet", type: "Primary" },
-  { name: "Databricks", status: "Not yet", type: "Primary" },
-  { name: "Neuralink", status: "Not yet", type: "Primary" },
-  { name: "Xtend", status: "Not yet", type: "Primary" },
-  { name: "SENAI", status: "Not yet", type: "Primary" },
-  { name: "Medadom", status: "Not yet", type: "Primary" },
-  { name: "…", status: "", type: "" },
-];
+const exampleInvestments = [
+  { name: "SpaceX", logo: "/logos/spacex.png", sector: "Aerospace", className: "w-40" },
+  { name: "Stripe", logo: "/logos/stripe.png", sector: "Fintech", className: "w-24" },
+  { name: "Databricks", logo: "/logos/databricks.png", sector: "AI and data", className: "w-32" },
+  { name: "SENAI", logo: "/logos/senai.png", sector: "Defense and AI", className: "w-36" },
+  { name: "Qoddi", logo: "/logos/qoddi.png", sector: "Cloud", className: "w-36" },
+  { name: "XTEND", logo: "/logos/xtend.png", sector: "Defense and robotics", className: "w-32" },
+] as const;
 
 const riskPillars = [
   {
@@ -107,7 +103,7 @@ export default function PerformanceAndRisk() {
           <section className="max-w-7xl mx-auto px-6 mb-24">
             <p className="font-mono-data text-primary mb-4 tracking-widest uppercase text-sm">/Track_Record_And_Risk</p>
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 text-zinc-100">
-              TRACK RECORD
+              TRACK RECORD <span className="text-zinc-500 font-bold">(by GPs since 2007)</span>
             </h1>
             <p className="text-xl text-zinc-400 max-w-3xl leading-relaxed mb-16">
               Portfolio overview and disciplined downside management presented in a single institutional view.
@@ -116,7 +112,7 @@ export default function PerformanceAndRisk() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
               <div className="border border-zinc-800/60 bg-zinc-900/30 p-6 rounded-xl">
                 <Target className="w-6 h-6 text-primary mb-4" />
-                <CountUpNumber end={58} suffix="+" duration={2.5} className="text-4xl md:text-5xl font-bold text-zinc-100 mb-2" />
+                <CountUpNumber end={45} suffix="+" duration={2.5} className="text-4xl md:text-5xl font-bold text-zinc-100 mb-2" />
                 <p className="text-zinc-500 text-sm font-mono-data uppercase">Investments</p>
               </div>
               <div className="border border-zinc-800/60 bg-zinc-900/30 p-6 rounded-xl">
@@ -138,33 +134,26 @@ export default function PerformanceAndRisk() {
           </section>
 
           <section className="max-w-7xl mx-auto px-6 mb-32">
-            <h2 className="text-2xl font-bold text-zinc-100 mb-8 border-b border-zinc-800 pb-4">Selected Investments</h2>
+            <h2 className="text-2xl font-bold text-zinc-100 mb-8 border-b border-zinc-800 pb-4">
+              Examples of investments made by 355 Capital&apos;s general partners
+            </h2>
 
-            <div className="w-full overflow-hidden pb-2">
-                <div className="w-full">
-                  <div className="bg-primary/20 border-b-2 border-primary py-3 px-4 mb-2 flex justify-between uppercase font-mono-data text-sm text-zinc-100">
-                    <div className="w-2/3">Investment</div>
-                    <div className="w-1/3 text-right">Exit / Status</div>
-                  </div>
-                  <div className="space-y-1">
-                    {activeDeals.map((deal, i) => (
-                      <div key={i} className="flex justify-between items-start sm:items-center py-3 px-4 bg-zinc-900/40 border border-zinc-800/50 hover:bg-zinc-800/50 transition-colors rounded-sm gap-3">
-                        <div className="w-2/3 font-medium text-zinc-100 flex flex-col gap-1">
-                          {deal.name}
-                          {deal.type === "Secondary" && <span className="text-[10px] font-mono-data text-zinc-200 bg-zinc-100/10 border border-zinc-200/15 px-1.5 py-0.5 w-fit rounded">SECONDARY ENTRY</span>}
-                        </div>
-                        <div
-                          className={`w-1/3 text-right text-zinc-400 text-sm ${
-                            deal.status === "Not yet" ? "blur-[5px] select-none" : ""
-                          }`}
-                        >
-                          {deal.status}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+              {exampleInvestments.map((inv, i) => (
+                <div
+                  key={inv.name}
+                  className={`flex flex-col items-center justify-center gap-4 h-44 px-6 bg-zinc-900/40 border border-zinc-800/60 rounded-xl hover:bg-zinc-800/50 transition-colors ${i === 4 ? "lg:col-start-2" : ""}`}
+                >
+                  <img
+                    src={inv.logo}
+                    alt={inv.name}
+                    loading="lazy"
+                    className={`${inv.className} max-w-full h-auto object-contain`}
+                  />
+                  <p className="text-sm text-zinc-400">{inv.sector}</p>
                 </div>
-              </div>
+              ))}
+            </div>
           </section>
 
           <section className="max-w-7xl mx-auto px-6 mb-16">

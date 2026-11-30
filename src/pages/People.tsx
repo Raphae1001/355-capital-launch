@@ -3,6 +3,33 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { GraduationCap, Building2, TrendingUp, Users } from "lucide-react";
 
+const advisors = [
+  {
+    name: "John W. Spencer",
+    role: "Senior Strategic Advisor for Defense and National Security",
+    photo: "/advisors/john-spencer.jpg",
+    bio: "John W. Spencer is a retired United States Army officer, researcher of urban warfare, and author. He currently serves as the chair of urban warfare studies at the Modern War Institute, codirector of the Urban Warfare Project, and host of the Urban Warfare Project Podcast at West Point. He is a founding member of the International Working Group on Subterranean Warfare.",
+  },
+  {
+    name: "Jamie Silverstein",
+    role: "Founding Strategic Advisor",
+    photo: "/advisors/jamie-silverstein.jpg",
+    bio: "Jamie Silverstein is closely involved with the Foundation for Defense of Democracies (FDD), the Washington, DC-based nonpartisan 501(c)(3) research institute focused on national security and foreign policy, which accepts no donations from any foreign government. Through FDD she brings a deep network across the U.S. national security and policy community. She is also the founder of Page Four Media.",
+  },
+  {
+    name: "Jacob Nagel",
+    role: "Advisor, National Security & Defense Strategy",
+    photo: "/advisors/jacob-nagel.jpg",
+    bio: "Advises on national security, defense strategy, military research and development, and U.S.-Israel strategic cooperation. Former acting Israeli National Security Advisor and Brigadier General (Res.) with 40+ years across the IDF, Ministry of Defense and Prime Minister\u2019s Office. Led negotiations for the $38 billion U.S.-Israel military aid agreement and headed the committee behind Iron Dome. Visiting Professor at the Technion and fellow at FDD.",
+  },
+  {
+    name: "Mark Montgomery",
+    role: "Advisor, Cybersecurity & National Security",
+    photo: "/advisors/mark-montgomery.jpg",
+    bio: "Rear Admiral Mark Montgomery is a retired United States Navy officer and a leading expert in cybersecurity and national security. He previously served as Commander of Carrier Strike Group Five and Director of Operations at U.S. Pacific Command. He also served as Executive Director of the U.S. Cyberspace Solarium Commission, established by Congress to develop a comprehensive national cybersecurity strategy.",
+  },
+] as const;
+
 export default function People() {
   return (
     <PageTransition>
@@ -45,7 +72,7 @@ export default function People() {
                      <p className="text-sm text-zinc-500 uppercase font-mono-data mt-1">Years Exp</p>
                   </div>
                   <div>
-                     <p className="text-3xl font-bold text-zinc-100 font-mono-data">58+</p>
+                     <p className="text-3xl font-bold text-zinc-100 font-mono-data">45+</p>
                      <p className="text-sm text-zinc-500 uppercase font-mono-data mt-1">Investments</p>
                   </div>
                   <div>
@@ -63,7 +90,7 @@ export default function People() {
                     Florian Seroussi is a Managing General Partner and Co-Founder at 355 Capital with a global investing and advisory track record. Known for writing the <strong className="text-primary font-medium">"First Check"</strong>, he has uniquely identified 10 unicorns at pre-seed and seed stages.
                   </p>
                   <p>
-                    He has invested in over 58 tech startups, including Producteev (sold to Jive), Weebly (sold to Square), Yubo, Sandbox (sold to Animoca), Gorgias, AfterSchool, Open Garden, and Shade.io. Prior to joining 355 Capital, Florian co-founded One More Company Group, Evercontact, and Global Roaming (IPO'd in 2006).
+                    He has invested in over 45 tech startups, including Producteev (sold to Jive), Weebly (sold to Square), Yubo, Sandbox (sold to Animoca), Gorgias, AfterSchool, Open Garden, and Shade.io. Prior to joining 355 Capital, Florian co-founded One More Company Group, Evercontact, and Global Roaming (IPO'd in 2006).
                   </p>
                   <p>
                     Florian is an active voice in the ecosystem, contributing frequently to BFM TV, NYT, Forbes, Cheddar TV, and VentureBeat. He guides 355's strategy with a deep understanding of market dynamics across the internet and a personal passion to solve information overload.
@@ -144,6 +171,27 @@ export default function People() {
               </div>
             </div>
 
+          </section>
+
+          <section className="max-w-7xl mx-auto px-6 mb-24">
+            <div className="flex items-center gap-4 mb-8">
+              <h2 className="text-sm font-mono-data uppercase tracking-widest text-zinc-400">Advisors</h2>
+              <div className="h-px flex-1 bg-zinc-800" />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {advisors.map((a) => (
+                <div key={a.name} className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
+                  <div className="flex items-center gap-4 mb-4">
+                    <img src={a.photo} alt={a.name} loading="lazy" className="w-14 h-14 rounded-full object-cover shrink-0" />
+                    <div>
+                      <p className="text-xs text-zinc-400 leading-snug">{a.role}</p>
+                      <h3 className="text-lg font-bold text-zinc-100">{a.name}</h3>
+                    </div>
+                  </div>
+                  <p className="text-sm text-zinc-400 leading-relaxed">{a.bio}</p>
+                </div>
+              ))}
+            </div>
           </section>
         </main>
         <Footer />
