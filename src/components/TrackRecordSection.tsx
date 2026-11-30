@@ -21,10 +21,10 @@ const TrackRecordSection = () => (
         {metrics.map((m, i) => (
           <ScrollReveal key={i} delay={i * 0.1}>
             <div className="glass rounded-xl p-8 hover-lift">
-              <div className="font-mono-data text-4xl md:text-5xl font-bold text-primary">
+              <div className="font-mono-data text-4xl md:text-5xl font-bold text-white">
                 {m.value}
               </div>
-              <div className="text-sm text-muted-foreground mt-3 uppercase tracking-widest">
+              <div className="text-sm text-white mt-3 uppercase tracking-widest">
                 {m.label}
               </div>
               {m.note ? (
