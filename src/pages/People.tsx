@@ -178,7 +178,7 @@ export default function People() {
               <h2 className="text-sm font-mono-data uppercase tracking-widest text-zinc-400">Senior Advisors</h2>
               <div className="h-px flex-1 bg-zinc-800" />
             </div>
-            <div className="grid grid-cols-1 gap-8 mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 lg:[&>*]:col-start-2 gap-8 mb-8">
               {advisors.slice(0, 1).map((a) => (
                 <div key={a.name} className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 md:p-10">
                   <div className="flex items-center gap-5 mb-6">
