@@ -22,12 +22,6 @@ const advisors = [
     photo: "/advisors/jacob-nagel.jpg",
     bio: "Advises on national security, defense strategy, military research and development, and U.S.-Israel strategic cooperation. Former acting Israeli National Security Advisor and Brigadier General (Res.) with 40+ years across the IDF, Ministry of Defense and Prime Minister\u2019s Office. Led negotiations for the $38 billion U.S.-Israel military aid agreement and headed the committee behind Iron Dome. Visiting Professor at the Technion and fellow at FDD.",
   },
-  {
-    name: "Mark Montgomery",
-    role: "Advisor, Cybersecurity & National Security",
-    photo: "/advisors/mark-montgomery.jpg",
-    bio: "Rear Admiral Mark Montgomery is a retired United States Navy officer and a leading expert in cybersecurity and national security. He previously served as Commander of Carrier Strike Group Five and Director of Operations at U.S. Pacific Command. He also served as Executive Director of the U.S. Cyberspace Solarium Commission, established by Congress to develop a comprehensive national cybersecurity strategy.",
-  },
 ] as const;
 
 export default function People() {
@@ -178,22 +172,8 @@ export default function People() {
               <h2 className="text-sm font-mono-data uppercase tracking-widest text-zinc-400">Senior Advisors</h2>
               <div className="h-px flex-1 bg-zinc-800" />
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-3 lg:[&>*]:col-start-2 gap-8 mb-8">
-              {advisors.slice(0, 1).map((a) => (
-                <div key={a.name} className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 md:p-10">
-                  <div className="flex items-center gap-5 mb-6">
-                    <img src={a.photo} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover shrink-0" />
-                    <div>
-                      <p className="text-sm text-zinc-400 leading-snug">{a.role}</p>
-                      <h3 className="text-2xl font-bold text-zinc-100">{a.name}</h3>
-                    </div>
-                  </div>
-                  <p className="text-base text-zinc-300 leading-relaxed">{a.bio}</p>
-                </div>
-              ))}
-            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {advisors.slice(1).map((a) => (
+              {advisors.map((a) => (
                 <div key={a.name} className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 md:p-10">
                   <div className="flex items-center gap-5 mb-6">
                     <img src={a.photo} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover shrink-0" />
