@@ -180,12 +180,12 @@ export default function People() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {advisors.map((a) => (
-                <div key={a.name} className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 lg:p-6">
-                  <div className="flex items-center gap-4 mb-6">
+                <div key={a.name} className="row-span-2 grid grid-rows-subgrid rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 lg:p-6">
+                  <div className="flex items-start gap-4">
                     <img src={a.photo} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover shrink-0" />
                     <div>
-                      <p className="text-sm text-zinc-400 leading-snug">{a.role}</p>
-                      <h3 className="text-2xl font-bold text-zinc-100">{a.name}</h3>
+                      <p className="text-sm text-zinc-400 leading-snug lg:min-h-[3.6rem] lg:flex lg:items-end">{a.role}</p>
+                      <h3 className="text-2xl lg:text-xl font-bold text-zinc-100">{a.name}</h3>
                     </div>
                   </div>
                   <p className="text-base text-zinc-300 leading-relaxed">{a.bio}</p>
