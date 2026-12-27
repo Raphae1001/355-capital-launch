@@ -32,24 +32,56 @@ const advisors = [
   },
 ] as const;
 
-function Bio({ text, headline }: { text: string; headline?: string }) {
-  const [open, setOpen] = useState(false);
-  const paragraph = "text-base text-zinc-300 leading-relaxed whitespace-pre-line";
-
-  if (!headline) return <p className={paragraph}>{text}</p>;
+function AdvisorCards() {
+  const [openName, setOpenName] = useState<string | null>(null);
 
   return (
-    <div>
-      {open && <p className="text-sm font-medium text-zinc-100 mb-3">{headline}</p>}
-      <p className={`${paragraph} ${open ? "" : "line-clamp-[10]"}`}>{text}</p>
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="mt-3 text-sm font-medium text-primary hover:underline"
-      >
-        {open ? "See less" : "See more"}
-      </button>
+    <div
+      className={`grid grid-cols-1 gap-6 ${
+        openName ? "lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-3" : "md:grid-cols-2 lg:grid-cols-4"
+      }`}
+    >
+      {advisors.map((a) => {
+        const headline = "headline" in a ? a.headline : undefined;
+        const isOpen = openName === a.name;
+        const isAside = openName !== null && !isOpen;
+
+        return (
+          <div
+            key={a.name}
+            className={`rounded-2xl border bg-zinc-900/40 p-8 lg:p-6 ${
+              openName
+                ? `flex flex-col gap-6 ${isOpen ? "border-primary/40 lg:order-first lg:row-span-3 lg:p-10" : "border-zinc-800 lg:col-start-2 lg:justify-center"}`
+                : "row-span-2 grid grid-rows-subgrid border-zinc-800"
+            }`}
+          >
+            <div className={`flex items-center gap-4 ${openName ? "" : "md:flex-col md:items-start"}`}>
+              <img src={a.photo} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover shrink-0" />
+              <div>
+                <h3 className="text-xl lg:text-lg xl:text-xl font-bold text-zinc-100 mb-1">{a.name}</h3>
+                <p className={`text-sm text-zinc-400 leading-snug ${openName ? "" : "md:min-h-[3.6rem]"}`}>{a.role}</p>
+              </div>
+            </div>
+
+            <div className={isAside ? "lg:hidden" : ""}>
+              {isOpen && headline && <p className="text-sm font-medium text-zinc-100 mb-3">{headline}</p>}
+              <p className={`text-base text-zinc-300 leading-relaxed whitespace-pre-line ${headline && !isOpen ? "line-clamp-[10]" : ""}`}>
+                {a.bio}
+              </p>
+              {headline && (
+                <button
+                  type="button"
+                  onClick={() => setOpenName(isOpen ? null : a.name)}
+                  aria-expanded={isOpen}
+                  className="mt-3 text-sm font-medium text-primary hover:underline"
+                >
+                  {isOpen ? "See less" : "See more"}
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -202,20 +234,7 @@ export default function People() {
               <h2 className="text-sm font-mono-data uppercase tracking-widest text-zinc-400">Senior Advisors</h2>
               <div className="h-px flex-1 bg-zinc-800" />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {advisors.map((a) => (
-                <div key={a.name} className="row-span-2 grid grid-rows-subgrid rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 lg:p-6">
-                  <div className="flex items-center gap-4 md:flex-col md:items-start">
-                    <img src={a.photo} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover shrink-0" />
-                    <div>
-                      <h3 className="text-xl lg:text-lg xl:text-xl font-bold text-zinc-100 mb-1">{a.name}</h3>
-                      <p className="text-sm text-zinc-400 leading-snug md:min-h-[3.6rem]">{a.role}</p>
-                    </div>
-                  </div>
-                  <Bio text={a.bio} headline={"headline" in a ? a.headline : undefined} />
-                </div>
-              ))}
-            </div>
+            <AdvisorCards />
           </section>
         </main>
         <Footer />
