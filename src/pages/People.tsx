@@ -40,7 +40,7 @@ function Bio({ text, headline }: { text: string; headline?: string }) {
 
   return (
     <div>
-      <p className="text-sm font-medium text-zinc-100 mb-3">{headline}</p>
+      {open && <p className="text-sm font-medium text-zinc-100 mb-3">{headline}</p>}
       <p className={`${paragraph} ${open ? "" : "line-clamp-[10]"}`}>{text}</p>
       <button
         type="button"
@@ -205,11 +205,11 @@ export default function People() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {advisors.map((a) => (
                 <div key={a.name} className="row-span-2 grid grid-rows-subgrid rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 lg:p-6">
-                  <div className="flex items-start gap-4">
+                  <div className="flex items-center gap-4 md:flex-col md:items-start">
                     <img src={a.photo} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover shrink-0" />
                     <div>
-                      <p className="text-sm text-zinc-400 leading-snug lg:min-h-[3.6rem] lg:flex lg:items-end">{a.role}</p>
-                      <h3 className="text-2xl lg:text-xl font-bold text-zinc-100">{a.name}</h3>
+                      <h3 className="text-xl lg:text-lg xl:text-xl font-bold text-zinc-100 mb-1">{a.name}</h3>
+                      <p className="text-sm text-zinc-400 leading-snug md:min-h-[3.6rem]">{a.role}</p>
                     </div>
                   </div>
                   <Bio text={a.bio} headline={"headline" in a ? a.headline : undefined} />
