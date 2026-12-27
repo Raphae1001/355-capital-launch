@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { PageTransition } from "@/components/PageTransition";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -8,7 +9,8 @@ const advisors = [
     name: "Jamie Silverstein",
     role: "Founding Strategic Advisor",
     photo: "/advisors/jamie-silverstein.jpg",
-    bio: "Jamie Silverstein is closely involved with the Foundation for Defense of Democracies (FDD), the Washington, DC-based nonpartisan 501(c)(3) research institute focused on national security and foreign policy, which accepts no donations from any foreign government. Through FDD she brings a deep network across the U.S. national security and policy community. She is also the founder of Page Four Media.",
+    headline: "Entrepreneur | Strategic Investor | Advisor, 355Capital",
+    bio: "Jamie Silverstein is an accomplished entrepreneur, strategic investor and advisor with extensive experience building businesses, cultivating investment partnerships and developing influential relationships across the private sector and Washington, D.C.\n\nAs the founder of Page Four Media, Jamie built a successful media investment and strategic marketing company distinguished by its innovative, research-driven approach and longstanding relationships with leading media organizations and prominent consumer brands. Beyond her entrepreneurial accomplishments, she has assumed leadership and strategic advisory roles within investment partnerships, leveraging her business expertise and extensive network to identify opportunities, foster collaboration and accelerate growth.\n\nJamie has cultivated meaningful relationships with lawmakers on Capitol Hill, foreign policy experts and national security leaders. Her engagement with organizations dedicated to U.S. foreign policy, national security and the U.S.–Israel strategic alliance uniquely positions her to bridge the worlds of private capital, technological innovation and public policy.\n\nFor Jamie, her involvement with 355Capital represents far more than an investment opportunity. It is the convergence of her professional accomplishments and deeply personal commitment to Israel, its security and its continued leadership in technological innovation. She believes that investing in technologies that strengthen the security of Israel, the United States and their allies is both a compelling investment opportunity and a meaningful responsibility, with the potential to deliver lasting economic and geopolitical impact.",
   },
   {
     name: "John W. Spencer",
@@ -29,6 +31,28 @@ const advisors = [
     bio: "Rear Admiral Mark Montgomery is a retired United States Navy officer and a leading expert in cybersecurity and national security. He previously served as Commander of Carrier Strike Group Five and Director of Operations at U.S. Pacific Command. He also served as Executive Director of the U.S. Cyberspace Solarium Commission, established by Congress to develop a comprehensive national cybersecurity strategy.",
   },
 ] as const;
+
+function Bio({ text, headline }: { text: string; headline?: string }) {
+  const [open, setOpen] = useState(false);
+  const paragraph = "text-base text-zinc-300 leading-relaxed whitespace-pre-line";
+
+  if (!headline) return <p className={paragraph}>{text}</p>;
+
+  return (
+    <div>
+      <p className="text-sm font-medium text-zinc-100 mb-3">{headline}</p>
+      <p className={`${paragraph} ${open ? "" : "line-clamp-[10]"}`}>{text}</p>
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className="mt-3 text-sm font-medium text-primary hover:underline"
+      >
+        {open ? "See less" : "See more"}
+      </button>
+    </div>
+  );
+}
 
 export default function People() {
   return (
@@ -180,15 +204,15 @@ export default function People() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {advisors.map((a) => (
-                <div key={a.name} className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 lg:p-6">
-                  <div className="flex items-center gap-4 mb-6">
+                <div key={a.name} className="row-span-2 grid grid-rows-subgrid rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 lg:p-6">
+                  <div className="flex items-start gap-4">
                     <img src={a.photo} alt={a.name} loading="lazy" className="w-20 h-20 rounded-full object-cover shrink-0" />
                     <div>
-                      <p className="text-sm text-zinc-400 leading-snug">{a.role}</p>
-                      <h3 className="text-2xl font-bold text-zinc-100">{a.name}</h3>
+                      <p className="text-sm text-zinc-400 leading-snug lg:min-h-[3.6rem] lg:flex lg:items-end">{a.role}</p>
+                      <h3 className="text-2xl lg:text-xl font-bold text-zinc-100">{a.name}</h3>
                     </div>
                   </div>
-                  <p className="text-base text-zinc-300 leading-relaxed">{a.bio}</p>
+                  <Bio text={a.bio} headline={"headline" in a ? a.headline : undefined} />
                 </div>
               ))}
             </div>
